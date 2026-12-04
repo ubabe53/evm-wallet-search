@@ -327,7 +327,7 @@ bun run test
 
 The static gate runs Oxlint and Ruff before generating the local Envio handler types,
 checking TypeScript with `tsc`, and checking Python with Pyright. Install
-`requirements-dev.txt` in addition to `bun install` before running it locally. These
+`requirements-dev.txt` in addition to `bun install` before running it locally. The development requirements include the HTTP client used by the FastAPI test suite; runtime images install only `analytics/requirements.txt`. These
 tools are pinned and configured for high-signal checks so the gate stays fast and
 avoids repository-wide style churn.
 
