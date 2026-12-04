@@ -32,7 +32,7 @@ jobs:
           bun-version: 1.2.20
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -97,7 +97,7 @@ jobs:
           bun-version: 1.2.20
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -115,4 +115,8 @@ jobs:
 
       - name: Audit Python dependencies
         run: python -m pip_audit -r analytics/requirements.txt
+        continue-on-error: true
+
+      - name: Audit Python development dependencies
+        run: python -m pip_audit -r requirements-dev.txt
         continue-on-error: true
