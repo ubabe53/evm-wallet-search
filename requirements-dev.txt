@@ -1,3 +1,6 @@
 -r analytics/requirements.txt
 
 ruff==0.16.0
+
+# HTTP client for Starlette/FastAPI TestClient.
+httpx2>=2.17,<2.18
