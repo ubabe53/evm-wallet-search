@@ -325,6 +325,11 @@ bun run static:check
 bun run test
 ```
 
+JavaScript tests require Node.js 24.15.0 or another version supported by jsdom 30
+(Node 22.22.2+, 24.15.0+, or 26+). `.nvmrc` pins the version used in CI; with nvm, run
+`nvm install` and `nvm use` from the repository root. The test command checks the runtime
+before launching Vitest. Bun remains the package manager and task runner.
+
 The static gate runs Oxlint and Ruff before generating the local Envio handler types,
 checking TypeScript with `tsc`, and checking Python with Pyright. Install
 `requirements-dev.txt` in addition to `bun install` before running it locally. The development requirements include the HTTP client used by the FastAPI test suite; runtime images install only `analytics/requirements.txt`. These
