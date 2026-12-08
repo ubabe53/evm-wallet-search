@@ -56,7 +56,7 @@
     "test": "bun run analytics:build:test-fixture && python3 scripts/run_dbt.py test --vars '{\"fixture_dataset\": \"synthetic\"}' && python3 -m unittest discover -s tests -p 'api_test.py' && bun run analytics:build:fixture && bun run analytics:docs:check && bun run test:labels && bun run export:dashboard && bun run test:js && python3 scripts/run_dbt.py test",
     "test:labels": "python3 -m unittest discover -s tests -p 'test_*.py'",
     "test:api": "bun run analytics:build:test-fixture && python3 -m unittest discover -s tests -p 'api_test.py'",
-    "test:js": "vitest run",
+    "test:js": "node scripts/run_js_tests.mjs",
     "test:analytics": "python3 scripts/run_dbt.py test"
   },
   "dependencies": {
@@ -73,7 +73,7 @@
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
     "envio": "^3.2.1",
-    "jsdom": "^25.0.1",
+    "jsdom": "^30.0.1",
     "oxlint": "1.79.0",
     "playwright": "^1.61.1",
     "pyright": "1.1.413",
