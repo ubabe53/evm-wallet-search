@@ -48,7 +48,7 @@
     "lint:js": "oxlint --deny-warnings src indexer/src tests vite.config.ts vitest.config.ts vitest.setup.ts",
     "lint:py": "ruff check scripts server tests",
     "typecheck": "bun run typecheck:ts && bun run typecheck:py",
-    "typecheck:ts": "bun run indexer:codegen && tsc --noEmit",
+    "typecheck:ts": "bun run indexer:codegen && tsc --noEmit && node node_modules/typescript7/bin/tsc --noEmit -p tsconfig.indexer.json",
     "typecheck:py": "pyright",
     "static:check": "bun run lint && bun run typecheck",
     "hooks:install": "git config core.hooksPath .githooks && chmod +x .githooks/pre-commit scripts/codex_review_gate.sh",
@@ -78,6 +78,7 @@
     "playwright": "^1.61.1",
     "pyright": "1.1.413",
     "typescript": "^5.7.2",
+    "typescript7": "npm:typescript@^7.0.2",
     "vitest": "^4.1.10"
   },
   "overrides": {

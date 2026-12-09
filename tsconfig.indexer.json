@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["indexer/envio-env.d.ts", "indexer/src", "tests/indexer-transfer.test.ts"]
+}

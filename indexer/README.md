@@ -32,7 +32,11 @@ bun run indexer:dev
 ```
 
 `indexer:dev` requires Docker and an `ENVIO_API_TOKEN` supplied through the shell or ignored
-`config.yaml`. Regenerate types after changing Envio field selection or the entity schema.
+`config.yaml`. Regenerate types after changing Envio field selection or the entity schema. The root
+`bun run typecheck:ts` checks the shared project with TypeScript 5 and then checks the indexer
+and its handler test with TypeScript 7 using `tsconfig.indexer.json`. The separate root alias
+keeps the existing dashboard compiler while the indexer upgrade is evaluated. Use the root
+lockfile and root installation for this workflow.
 Schema changes that affect existing entity rows may require an explicit restart/reindex; ordinary
 fixture builds never perform that work.
 
