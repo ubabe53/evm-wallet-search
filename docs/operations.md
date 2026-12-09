@@ -331,9 +331,8 @@ JavaScript tests require Node.js 24.15.0 or another version supported by jsdom 3
 before launching Vitest. Bun remains the package manager and task runner.
 
 The static gate runs Oxlint and Ruff before generating the local Envio handler types,
-checking the shared TypeScript project with TypeScript 5 and the indexer with TypeScript 7,
-and checking Python with Pyright. The TypeScript 7 compiler is installed as a separate root alias
-so indexer checks can advance without changing the dashboard compiler. Install
+checking the shared TypeScript project, including the indexer, with TypeScript 7,
+and checking Python with Pyright. Install
 `requirements-dev.txt` in addition to `bun install` before running it locally. The development requirements include the HTTP client used by the FastAPI test suite; runtime images install only `analytics/requirements.txt`. These
 tools are pinned and configured for high-signal checks so the gate stays fast and
 avoids repository-wide style churn.
