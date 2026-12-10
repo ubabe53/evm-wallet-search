@@ -154,7 +154,7 @@ publication contract, and known gaps.
 | [dbt source contracts](analytics/models/) | Model descriptions, tests, provenance, consumers, and exposures |
 
 Install Node.js 24.15.0 (see `.nvmrc`) for JavaScript tests. Run `bun run static:check` for
-mandatory static analysis (including TypeScript 5 project and TypeScript 7 indexer checks) and
+mandatory static analysis (including TypeScript 7 checks) and
 `bun run test` for the deterministic cross-layer suite. The suite separately validates synthetic
 semantic cases and the checked-in historical demo contract; neither substitutes for testing a
 fresh live scan.
