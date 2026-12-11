@@ -13,14 +13,45 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    name: Build GitHub Pages artifact
+  eligibility:
+    name: Verify Pages revision
     if: >-
       vars.ENABLE_GITHUB_PAGES == 'true' &&
       ((github.event_name == 'workflow_dispatch' &&
       github.ref == 'refs/heads/main') ||
       (github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_branch == 'main'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      eligible: ${{ steps.check.outputs.eligible }}
+      candidate_sha: ${{ steps.check.outputs.candidate_sha }}
+    env:
+      CANDIDATE_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - name: Check out workflow revision
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.2.20
+
+      - name: Check current main and CI
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bun scripts/check_pages_deploy.ts
+
+  build:
+    name: Build GitHub Pages artifact
+    needs: eligibility
+    if: needs.eligibility.outputs.eligible == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -36,7 +67,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
-          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ needs.eligibility.outputs.candidate_sha }}
 
       - name: Set up Pages
         uses: actions/configure-pages@v6
@@ -76,18 +107,38 @@ jobs:
 
   deploy:
     name: Deploy GitHub Pages
-    needs: build
+    needs: [eligibility, build]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Check out workflow revision
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.2.20
+
+      - name: Recheck current main and CI before publication
+        id: recheck
+        env:
+          CANDIDATE_SHA: ${{ needs.eligibility.outputs.candidate_sha }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bun scripts/check_pages_deploy.ts
+
       - name: Deploy to GitHub Pages
+        if: steps.recheck.outputs.eligible == 'true'
         id: deployment
         uses: actions/deploy-pages@v5
         with:
