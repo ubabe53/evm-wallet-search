@@ -352,6 +352,8 @@ The full test command first builds and tests the synthetic semantic dataset, the
 5. Set the repository homepage URL to the verified Pages URL.
 6. Capture a current screenshot only from that verified fixture deployment, following `docs/images/README.md`; do not substitute or fabricate an image.
 
+Both automatic and manual runs check that their candidate is still the current `main` commit and that its latest push-triggered CI run succeeded. They check again immediately before publication; an outdated revision or unsuccessful, pending, or missing CI is skipped, and an API error fails the check. A commit arriving after the final check can still race with publication, so this reduces but cannot completely eliminate that window.
+
 The build job completes its artifact upload before the Pages deployment job starts. Each build attempt uploads under a distinct name and passes that name to the deployment job. If an artifact expires before deployment, start a fresh Deploy run from `main` to rebuild it.
 
 The demo site does not expire after one day; only the separate CI download artifact does. If private-repository Pages is unavailable on the current plan, keep the gate disabled and connect the fixture-demo build to a static host that supports private Git integration, such as Cloudflare Pages, Netlify, or Vercel. Set the host's build command to `bun run test && bun run dashboard:build` and its output directory to `dist`.
