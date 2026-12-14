@@ -4,4 +4,4 @@ eth-abi>=6.0.0,<7
 eth-hash[pycryptodome]>=0.7,<1
 PyYAML>=6.0.3,<7
 fastapi>=0.165.1,<0.166
-uvicorn>=0.52.3,<0.53
+uvicorn>=0.56.0,<0.57
